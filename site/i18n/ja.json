@@ -160,5 +160,12 @@
   "footProduct": "プロダクト",
   "footResources": "リソース",
   "footLanguages": "言語",
-  "fastCaption": "base64 エンコード、1 KiB、Node.js 24、MB/s"
+  "fastCaption": "base64 エンコード、1 KiB、Node.js 24、MB/s",
+  "heroLensLabel": "エンコードするテキスト",
+  "heroLensHint": "接眼レンズに入力してください。base64 出力の各文字がアルファベットの環で順に光り、線で結ばれます。",
+  "catalogHint": "項目にポインターを合わせるかフォーカスすると、星図の中のその星が光ります。",
+  "skyTitle": "バイトの星座",
+  "skyHint": "各バイトは 16 x 16 の六角格子上の星です。行が上位 4 ビット、列が下位 4 ビット。星は順番に結ばれます。",
+  "skyEmpty": "表示するバイトはまだありません。",
+  "cmpLegend": "凡例"
 }

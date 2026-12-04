@@ -21,15 +21,15 @@ export function benchSvg(data, rt, op, size) {
   const H = 34;
   const height = rows.length * H + 8;
   let out = `<svg viewBox="0 0 ${W} ${height}" role="img" aria-label="${esc(run.runtime + ', ' + OPS[+op] + ', ' + key)}">`;
-  out += '<defs><linearGradient id="barGrad" x1="0" x2="1"><stop offset="0" stop-color="#2dd4bf"/><stop offset="1" stop-color="#7c6cff"/></linearGradient></defs>';
+  out += '<defs><linearGradient id="barGrad" x1="0" x2="1"><stop offset="0" stop-color="#45d9c8"/><stop offset="1" stop-color="#d4ae5b"/></linearGradient></defs>';
   rows.forEach((r, i) => {
     const y = i * H + 4;
     const v = +r[key];
     const w = Math.max(2, ((W - L - R) * v) / max);
     const us = String(r.name).startsWith('hexowl') && !String(r.name).includes('pure');
     out += `<text class="bar-label" x="0" y="${y + 19}">${esc(r.name)}</text>`;
-    out += `<rect class="bar-bg" x="${L}" y="${y + 4}" width="${W - L - R}" height="20" rx="6"/>`;
-    out += `<rect class="bar${us ? ' us' : ''}" x="${L}" y="${y + 4}" width="${w.toFixed(1)}" height="20" rx="6"><title>${esc(r.name)}: ${v} MB/s</title></rect>`;
+    out += `<rect class="bar-bg" x="${L}" y="${y + 4}" width="${W - L - R}" height="20" rx="1"/>`;
+    out += `<rect class="bar${us ? ' us' : ''}" x="${L}" y="${y + 4}" width="${w.toFixed(1)}" height="20" rx="1"><title>${esc(r.name)}: ${v} MB/s</title></rect>`;
     out += `<text class="bar-value" x="${(L + w + 8).toFixed(1)}" y="${y + 19}">${v}</text>`;
   });
   return out + '</svg>';

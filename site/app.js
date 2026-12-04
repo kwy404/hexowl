@@ -64,6 +64,31 @@ function opts(o) {
   return parts.length ? `, { ${parts.join(', ')} }` : '';
 }
 
+/**
+ * Byte constellation: each byte is a star on a 16 by 16 hex lattice (high
+ * nibble picks the row, low nibble the column), joined in reading order.
+ */
+function skyChart(bytes) {
+  const W = 300;
+  const cell = 17;
+  const ox = 14;
+  const oy = 16;
+  const pos = (b) => [ox + (b & 15) * cell + ((b >> 4) & 1 ? cell / 2 : 0), oy + (b >> 4) * cell * 0.88];
+  let lat = '';
+  for (let b = 0; b < 256; b++) {
+    const [x, y] = pos(b);
+    lat += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r=".9" class="lat"/>`;
+  }
+  let ax = '';
+  for (let i = 0; i < 16; i += 5) ax += `<text x="${(ox + i * cell).toFixed(1)}" y="9" class="ax">${i.toString(16)}</text>`;
+  const list = Array.from(bytes.slice(0, 64));
+  const pts = list.map(pos);
+  const line = pts.length > 1 ? `<polyline class="bl" points="${pts.map((p) => p.map((n) => n.toFixed(1)).join(',')).join(' ')}"/>` : '';
+  const stars = pts.map(([x, y], i) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${i ? 2.4 : 3.2}" class="bs${i ? '' : ' first'}"/>`).join('');
+  const empty = list.length ? '' : `<text x="${W / 2}" y="150" text-anchor="middle" class="ax" style="font-size: 10px">${esc(T.skyEmpty)}</text>`;
+  return `<svg viewBox="0 0 ${W} 290" aria-hidden="true">${lat}${ax}${line}${stars}${empty}</svg>`;
+}
+
 function run(op, input, alphabet, omitPadding, lch, target) {
   const lines = Array.from({ length: Math.max(1, input.split('\n').length) }, (_, i) => i + 1).join('\n');
   const bytes = new TextEncoder().encode(input);
@@ -113,10 +138,21 @@ function run(op, input, alphabet, omitPadding, lch, target) {
     ours = outcome(() => setRun((t) => setFromBase64Pure(t, input, o)));
     if (hasNative) native = outcome(() => setRun((t) => t.setFromBase64(input, o)));
   }
+  // The constellation shows the bytes the operation works on: the encoded
+  // text for the encoders, the decoded result for the decoders.
+  let skyBytes = bytes;
+  if (op !== 'toBase64' && op !== 'toHex') {
+    try {
+      skyBytes = op === 'fromHex' ? fromHexPure(input) : fromBase64Pure(input, { alphabet: alpha, lastChunkHandling: mode });
+    } catch {
+      skyBytes = new Uint8Array(0);
+    }
+  }
   return {
     call,
     meta,
     lines,
+    sky: skyChart(skyBytes),
     hl: highlight(op, input, alphabet),
     ours: ours.text,
     oursErr: ours.err,
@@ -318,7 +354,11 @@ function isDark() {
 
 /** Sets the scheme that Monsoon and the page tokens read: data-theme on <html>. */
 function applyTheme(t) {
-  document.documentElement.setAttribute('data-theme', t);
+  const d = document.documentElement;
+  d.setAttribute('data-theme', t);
+  // "only" keeps forced dark modes from repainting the chosen theme.
+  d.style.colorScheme = 'only ' + t;
+  document.querySelector('meta[name="color-scheme"]')?.setAttribute('content', 'only ' + t);
 }
 
 function themeSwitch() {
@@ -451,15 +491,13 @@ for (const el of document.querySelectorAll('.reveal')) {
   else el.classList.add('in');
 }
 
-// Sticky header condenses once the page scrolls; the hero drifts a little.
+// Sticky header condenses once the page scrolls.
 const topbar = $('topbar');
-const stage = $('stage');
 let ticking = false;
 function onScroll() {
   ticking = false;
   const y = scrollY;
   topbar?.classList.toggle('condensed', y > 8);
-  if (stage && !reduced && y < 1200) stage.style.setProperty('--sy', String(Math.min(1, y / 600)));
 }
 addEventListener(
   'scroll',
@@ -473,20 +511,13 @@ addEventListener(
 );
 onScroll();
 
-// Pointer parallax on the hero layers, and the owl watches the pointer.
+// The owl watches the pointer.
 const owlEl = $('owl');
 const pupils = owlEl ? owlEl.querySelectorAll('.pupil') : [];
 if (!reduced) {
   addEventListener(
     'pointermove',
     (e) => {
-      if (stage) {
-        const r = stage.getBoundingClientRect();
-        if (r.bottom > 0) {
-          stage.style.setProperty('--px', (((e.clientX - r.left) / r.width) * 2 - 1).toFixed(3));
-          stage.style.setProperty('--py', (((e.clientY - r.top) / r.height) * 2 - 1).toFixed(3));
-        }
-      }
       if (owlEl) {
         const r = owlEl.getBoundingClientRect();
         const dx = e.clientX - (r.left + r.width / 2);
@@ -500,48 +531,85 @@ if (!reduced) {
   );
 }
 
-// The hero code window types words and shows the real hexowl results.
-const hw = {
-  word: $('hw-word'),
-  b64: $('hw-b64'),
-  url: $('hw-url'),
-  hex: $('hw-hex'),
-  len: $('hw-len'),
-  cells: $('hw-cells'),
-};
-function showWord(w, fresh) {
-  const bytes = new TextEncoder().encode(w);
-  hw.word.textContent = w;
-  hw.b64.textContent = `'${toBase64(bytes)}'`;
-  hw.url.textContent = `'${toBase64(bytes, { alphabet: 'base64url', omitPadding: true })}'`;
-  hw.hex.textContent = `'${toHex(bytes)}'`;
-  hw.len.textContent = String(bytes.length);
-  hw.cells.innerHTML = Array.from(bytes.slice(0, 12), (b, i) => `<span${fresh && i === bytes.length - 1 ? ' class="new"' : ''}>${b.toString(16).padStart(2, '0')}</span>`).join('');
+// The astrolabe: every base64 character of the lens text lights its sign on
+// the zodiac ring, and the characters are joined in order like a
+// constellation. Uses the real hexowl toBase64.
+const lensIn = $('lens-in');
+const lensOut = $('lens-out');
+const zline = $('zline');
+const zstars = $('zstars');
+const SIGNS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
+function ringPos(i, r) {
+  const a = (i / 64) * Math.PI * 2 - Math.PI / 2 + Math.PI / 64;
+  return [(300 + r * Math.cos(a)).toFixed(1), (300 + r * Math.sin(a)).toFixed(1)];
 }
-if (hw.word && !reduced) {
-  const words = ['hexowl', 'Hello?', 'bytes!', 'ES2026', 'owl>_<'];
-  let wi = 0;
-  let pos = words[0].length;
-  let deleting = true;
-  const tick = () => {
-    const w = words[wi];
-    let wait = 110;
-    if (deleting) {
-      pos--;
-      if (pos <= 0) {
-        deleting = false;
-        wi = (wi + 1) % words.length;
-        wait = 400;
-      } else wait = 55;
-    } else {
-      pos++;
-      if (pos >= words[wi].length) {
-        deleting = true;
-        wait = 2600;
+function lightRing(text) {
+  const b64 = toBase64(new TextEncoder().encode(text));
+  lensOut.textContent = b64 || ' ';
+  const idx = Array.from(b64.replace(/=/g, ''), (c) => SIGNS.indexOf(c));
+  const lit = new Set(idx);
+  for (let i = 0; i < 64; i++) {
+    const z = $('z' + i);
+    z.classList.toggle('lit', lit.has(i));
+    z.classList.toggle('first', idx[0] === i);
+  }
+  // Stars sit just inside the band; the line joins them in encoding order.
+  const pts = idx.map((i) => ringPos(i, 196));
+  zline.setAttribute('points', pts.map((p) => p.join(',')).join(' '));
+  zstars.innerHTML = pts.map(([x, y], k) => `<circle cx="${x}" cy="${y}" r="${k ? 3.2 : 4.6}" class="zs${k ? '' : ' first'}"/>`).join('');
+}
+if (lensIn && lensOut && zline && zstars) {
+  let typedByUser = false;
+  lightRing(lensIn.value);
+  lensIn.addEventListener('input', () => {
+    typedByUser = true;
+    lightRing(lensIn.value);
+  });
+  if (!reduced) {
+    // Until the visitor types, the lens spells a few words by itself.
+    const words = ['hexowl', 'Hello?', 'bytes!', 'ES2026', 'owl>_<'];
+    let wi = 0;
+    let pos = words[0].length;
+    let deleting = true;
+    const tick = () => {
+      if (typedByUser || document.activeElement === lensIn) return;
+      let wait = 120;
+      if (deleting) {
+        pos--;
+        if (pos <= 0) {
+          deleting = false;
+          wi = (wi + 1) % words.length;
+          wait = 400;
+        } else wait = 60;
+      } else {
+        pos++;
+        if (pos >= words[wi].length) {
+          deleting = true;
+          wait = 2800;
+        }
       }
-    }
-    showWord((deleting && pos === w.length ? w : words[wi]).slice(0, Math.max(0, pos)), !deleting);
-    setTimeout(tick, wait);
+      lensIn.value = words[wi].slice(0, Math.max(0, pos));
+      lightRing(lensIn.value);
+      setTimeout(tick, wait);
+    };
+    setTimeout(tick, 2800);
+  }
+}
+
+// Star catalog: hovering or focusing an entry lights its star on the chart.
+for (const entry of document.querySelectorAll('.entry[data-star]')) {
+  const star = $('cs' + entry.dataset.star);
+  if (!star) continue;
+  const on = () => {
+    star.classList.add('on');
+    entry.classList.add('on');
   };
-  setTimeout(tick, 2600);
+  const off = () => {
+    star.classList.remove('on');
+    entry.classList.remove('on');
+  };
+  entry.addEventListener('pointerenter', on);
+  entry.addEventListener('pointerleave', off);
+  entry.addEventListener('focusin', on);
+  entry.addEventListener('focusout', off);
 }

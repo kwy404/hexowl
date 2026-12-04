@@ -160,5 +160,12 @@
   "footProduct": "Produto",
   "footResources": "Recursos",
   "footLanguages": "Idiomas",
-  "fastCaption": "codificar base64, 1 KiB, Node.js 24, MB/s"
+  "fastCaption": "codificar base64, 1 KiB, Node.js 24, MB/s",
+  "heroLensLabel": "Texto para codificar",
+  "heroLensHint": "Digite na ocular. Cada caractere da saída base64 acende no anel do alfabeto, ligado na ordem.",
+  "catalogHint": "Passe o mouse ou foque um item para achar a estrela dele no mapa.",
+  "skyTitle": "Constelação de bytes",
+  "skyHint": "Cada byte é uma estrela numa grade hexagonal de 16 por 16: a linha é o nibble alto, a coluna o nibble baixo. As estrelas são ligadas na ordem.",
+  "skyEmpty": "Ainda não há bytes para mostrar.",
+  "cmpLegend": "Legenda"
 }

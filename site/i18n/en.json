@@ -160,5 +160,12 @@
   "footProduct": "Product",
   "footResources": "Resources",
   "footLanguages": "Languages",
-  "fastCaption": "base64 encode, 1 KiB, Node.js 24, MB/s"
+  "fastCaption": "base64 encode, 1 KiB, Node.js 24, MB/s",
+  "heroLensLabel": "Text to encode",
+  "heroLensHint": "Type in the eyepiece. Each character of the base64 output lights up on the alphabet ring, joined in order.",
+  "catalogHint": "Hover or focus an entry to find its star on the chart.",
+  "skyTitle": "Byte constellation",
+  "skyHint": "Each byte is a star on a 16 by 16 hex lattice: the row is the high nibble, the column the low nibble. Stars are joined in order.",
+  "skyEmpty": "No bytes to plot yet.",
+  "cmpLegend": "Legend"
 }
