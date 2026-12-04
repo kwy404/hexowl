@@ -1,0 +1,67 @@
+{
+  "name": "hexowl",
+  "version": "0.1.0",
+  "description": "Base64, base64url and hex for Uint8Array with the exact ES2026 semantics: native when available, a fast spec exact ponyfill everywhere else.",
+  "keywords": [
+    "base64",
+    "base64url",
+    "hex",
+    "uint8array",
+    "encoding",
+    "decoding",
+    "ponyfill",
+    "polyfill",
+    "tc39",
+    "frombase64",
+    "tobase64"
+  ],
+  "homepage": "https://kwy404.github.io/hexowl/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kwy404/hexowl.git"
+  },
+  "bugs": {
+    "url": "https://github.com/kwy404/hexowl/issues"
+  },
+  "license": "MIT",
+  "author": "Alexandre Kohler (https://github.com/kwy404)",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./index.d.ts",
+        "default": "./src/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.cjs",
+  "module": "./src/index.js",
+  "types": "./index.d.ts",
+  "files": [
+    "dist",
+    "src",
+    "index.d.ts",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/build.mjs && node --test",
+    "coverage": "node --test --experimental-test-coverage --test-coverage-include=src/**",
+    "bench": "node bench/bench.mjs",
+    "size": "node scripts/size.mjs",
+    "og": "node scripts/build-brand.mjs && node scripts/og-png.mjs",
+    "site": "node scripts/build-site.mjs",
+    "serve": "node scripts/serve.mjs",
+    "prepublishOnly": "npm run build && npm test"
+  }
+}
