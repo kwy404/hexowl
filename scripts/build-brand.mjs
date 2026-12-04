@@ -6,11 +6,11 @@ import { writeFileSync, mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
-import { C, hex, owl } from './owl.mjs';
-import { owlFigure } from '../site/illus.mjs';
+import { hex, owl } from './owl.mjs';
+import { owlPlate, starfield } from '../site/illus.mjs';
 import { illusVars } from '../site/theme.mjs';
 
-const FONT = "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif";
+const FONT = "Georgia, 'Times New Roman', serif";
 const MONO = "ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace";
 
 /** Hex grid pattern definition. */
@@ -22,10 +22,10 @@ const grid = (id, stroke, opacity) =>
   `</pattern>`;
 
 function card(w, h, dark, { title, tagline, sub }, ratio = 0.62) {
-  const bg1 = dark ? '#0c0b22' : '#fbf8f1';
-  const bg2 = dark ? '#1c1850' : '#dff7f2';
-  const fg = dark ? C.cream : C.ink;
-  const muted = dark ? '#b9b4d9' : '#4a4769';
+  const bg1 = dark ? '#050a1c' : '#f8f2e4';
+  const bg2 = dark ? '#0f1b40' : '#e9dcbc';
+  const fg = dark ? '#e9ecf8' : '#17213f';
+  const muted = dark ? '#d4ae5b' : '#7a5718';
   const s = h * ratio;
   const ox = Math.round(h * ratio * 0.32);
   const oy = Math.round((h - s) / 2);
@@ -38,15 +38,16 @@ function card(w, h, dark, { title, tagline, sub }, ratio = 0.62) {
   return (
     `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="hexowl: ${tagline}">` +
     `<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${bg1}"/><stop offset="1" stop-color="${bg2}"/></linearGradient>` +
-    `<radialGradient id="glow" cx="0.2" cy="0.5" r="0.6"><stop offset="0" stop-color="${C.teal}" stop-opacity="${dark ? 0.28 : 0.22}"/><stop offset="1" stop-color="${C.teal}" stop-opacity="0"/></radialGradient>` +
-    grid('hx', dark ? C.teal : C.ink, dark ? 0.1 : 0.07) +
+    `<radialGradient id="glow" cx="0.2" cy="0.5" r="0.6"><stop offset="0" stop-color="${dark ? '#45d9c8' : '#b8892f'}" stop-opacity="${dark ? 0.2 : 0.22}"/><stop offset="1" stop-color="${dark ? '#45d9c8' : '#b8892f'}" stop-opacity="0"/></radialGradient>` +
+    grid('hx', dark ? '#d4ae5b' : '#17213f', dark ? 0.09 : 0.07) +
     `</defs>` +
     `<rect width="${w}" height="${h}" fill="url(#g)"/><rect width="${w}" height="${h}" fill="url(#hx)"/><rect width="${w}" height="${h}" fill="url(#glow)"/>` +
+    `<g style="fill: ${dark ? '#f4f1e4' : '#17213f'}" opacity="${dark ? 0.8 : 0.35}">${starfield(w, h, Math.round(w * h / 9000), 11).replace(/^<svg[^>]*>|<\/svg>$/g, '')}</g>` +
     `<style>svg { ${illusVars(dark)} }</style>` +
-    `<g transform="translate(${ox} ${oy}) scale(${+(s / 250).toFixed(4)})">${owlFigure('og', { wings: 'wave', perch: true })}</g>` +
-    `<text x="${tx}" y="${Math.round(h * 0.47)}" font-family="${FONT}" font-size="${t1}" font-weight="800" letter-spacing="-2" fill="${fg}">${title}</text>` +
+    `<g transform="translate(${ox} ${oy}) scale(${+(s / 200).toFixed(4)})">${owlPlate('og')}</g>` +
+    `<text x="${tx}" y="${Math.round(h * 0.47)}" font-family="${FONT}" font-size="${t1}" font-weight="700" letter-spacing="-1" fill="${fg}">${title}</text>` +
     `<text x="${tx}" y="${Math.round(h * 0.62)}" font-family="${FONT}" font-size="${t2}" fill="${muted}">${tagline}</text>` +
-    `<text x="${tx}" y="${Math.round(h * 0.76)}" font-family="${MONO}" font-size="${t3}" fill="${dark ? C.teal : '#0f766e'}">${sub}</text>` +
+    `<text x="${tx}" y="${Math.round(h * 0.76)}" font-family="${MONO}" font-size="${t3}" fill="${dark ? '#45d9c8' : '#0b6e64'}">${sub}</text>` +
     `</svg>\n`
   );
 }
