@@ -3,7 +3,7 @@
 // engines that ship them), checking that each path is wired correctly.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { copyFileSync, mkdtempSync } from 'node:fs';
+import { copyFileSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -15,6 +15,9 @@ import { pathToFileURL } from 'node:url';
 async function freshCopy() {
   const dir = mkdtempSync(join(tmpdir(), 'hexowl-'));
   for (const f of ['index.js', 'pure.js']) copyFileSync(new URL('../src/' + f, import.meta.url), join(dir, f));
+  // Older Node versions do not detect ESM syntax, so mark the copy as a module.
+  writeFileSync(join(dir, 'package.json'), '{"type":"module"}
+');
   return import(pathToFileURL(join(dir, 'index.js')).href);
 }
 
