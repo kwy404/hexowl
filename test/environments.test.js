@@ -16,8 +16,7 @@ async function freshCopy() {
   const dir = mkdtempSync(join(tmpdir(), 'hexowl-'));
   for (const f of ['index.js', 'pure.js']) copyFileSync(new URL('../src/' + f, import.meta.url), join(dir, f));
   // Older Node versions do not detect ESM syntax, so mark the copy as a module.
-  writeFileSync(join(dir, 'package.json'), '{"type":"module"}
-');
+  writeFileSync(join(dir, 'package.json'), '{"type":"module"}');
   return import(pathToFileURL(join(dir, 'index.js')).href);
 }
 
