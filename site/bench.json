@@ -1,0 +1,248 @@
+{
+ "machine": "AMD Ryzen 7 7800X3D, Windows 10",
+ "date": "2026-12-04",
+ "runs": [
+  {
+   "runtime": "Node.js v24.16.0",
+   "ops": {
+    "base64 encode": [
+     {
+      "name": "hexowl",
+      "32 B": 240,
+      "1 KiB": 5400,
+      "1 MiB": 4785
+     },
+     {
+      "name": "hexowl (pure JS)",
+      "32 B": 191,
+      "1 KiB": 263,
+      "1 MiB": 649
+     },
+     {
+      "name": "Buffer",
+      "32 B": 378,
+      "1 KiB": 6065,
+      "1 MiB": 4709
+     },
+     {
+      "name": "base64-js 1.5.1",
+      "32 B": 82,
+      "1 KiB": 119,
+      "1 MiB": 109
+     },
+     {
+      "name": "js-base64 3.9.8",
+      "32 B": 161,
+      "1 KiB": 304,
+      "1 MiB": 268
+     }
+    ],
+    "base64 decode": [
+     {
+      "name": "hexowl",
+      "32 B": 306,
+      "1 KiB": 1082,
+      "1 MiB": 1425
+     },
+     {
+      "name": "hexowl (pure JS)",
+      "32 B": 312,
+      "1 KiB": 428,
+      "1 MiB": 480
+     },
+     {
+      "name": "Buffer",
+      "32 B": 332,
+      "1 KiB": 3395,
+      "1 MiB": 5580
+     },
+     {
+      "name": "base64-js 1.5.1",
+      "32 B": 350,
+      "1 KiB": 544,
+      "1 MiB": 522
+     },
+     {
+      "name": "js-base64 3.9.8",
+      "32 B": 126,
+      "1 KiB": 323,
+      "1 MiB": 151
+     }
+    ],
+    "hex encode": [
+     {
+      "name": "hexowl",
+      "32 B": 221,
+      "1 KiB": 3207,
+      "1 MiB": 3152
+     },
+     {
+      "name": "hexowl (pure JS)",
+      "32 B": 221,
+      "1 KiB": 283,
+      "1 MiB": 485
+     },
+     {
+      "name": "Buffer",
+      "32 B": 360,
+      "1 KiB": 3428,
+      "1 MiB": 2647
+     }
+    ],
+    "hex decode": [
+     {
+      "name": "hexowl",
+      "32 B": 274,
+      "1 KiB": 773,
+      "1 MiB": 693
+     },
+     {
+      "name": "hexowl (pure JS)",
+      "32 B": 267,
+      "1 KiB": 297,
+      "1 MiB": 306
+     },
+     {
+      "name": "Buffer",
+      "32 B": 314,
+      "1 KiB": 1623,
+      "1 MiB": 1764
+     }
+    ]
+   }
+  },
+  {
+   "runtime": "Bun 1.3.14",
+   "ops": {
+    "base64 encode": [
+     {
+      "name": "hexowl",
+      "32 B": 1051,
+      "1 KiB": 7220,
+      "1 MiB": 14562
+     },
+     {
+      "name": "hexowl (pure JS)",
+      "32 B": 235,
+      "1 KiB": 367,
+      "1 MiB": 1038
+     },
+     {
+      "name": "native",
+      "32 B": 1111,
+      "1 KiB": 6996,
+      "1 MiB": 15353
+     },
+     {
+      "name": "Buffer",
+      "32 B": 245,
+      "1 KiB": 3429,
+      "1 MiB": 11387
+     },
+     {
+      "name": "base64-js 1.5.1",
+      "32 B": 49,
+      "1 KiB": 58,
+      "1 MiB": 59
+     },
+     {
+      "name": "js-base64 3.9.8",
+      "32 B": 629,
+      "1 KiB": 5861,
+      "1 MiB": 13651
+     }
+    ],
+    "base64 decode": [
+     {
+      "name": "hexowl",
+      "32 B": 451,
+      "1 KiB": 3725,
+      "1 MiB": 12130
+     },
+     {
+      "name": "hexowl (pure JS)",
+      "32 B": 390,
+      "1 KiB": 783,
+      "1 MiB": 873
+     },
+     {
+      "name": "native",
+      "32 B": 452,
+      "1 KiB": 3814,
+      "1 MiB": 11218
+     },
+     {
+      "name": "Buffer",
+      "32 B": 185,
+      "1 KiB": 4161,
+      "1 MiB": 13610
+     },
+     {
+      "name": "base64-js 1.5.1",
+      "32 B": 519,
+      "1 KiB": 820,
+      "1 MiB": 890
+     },
+     {
+      "name": "js-base64 3.9.8",
+      "32 B": 176,
+      "1 KiB": 643,
+      "1 MiB": 389
+     }
+    ],
+    "hex encode": [
+     {
+      "name": "hexowl",
+      "32 B": 621,
+      "1 KiB": 1355,
+      "1 MiB": 1503
+     },
+     {
+      "name": "hexowl (pure JS)",
+      "32 B": 215,
+      "1 KiB": 290,
+      "1 MiB": 651
+     },
+     {
+      "name": "native",
+      "32 B": 625,
+      "1 KiB": 1352,
+      "1 MiB": 1501
+     },
+     {
+      "name": "Buffer",
+      "32 B": 269,
+      "1 KiB": 3134,
+      "1 MiB": 7010
+     }
+    ],
+    "hex decode": [
+     {
+      "name": "hexowl",
+      "32 B": 1282,
+      "1 KiB": 3704,
+      "1 MiB": 6224
+     },
+     {
+      "name": "hexowl (pure JS)",
+      "32 B": 458,
+      "1 KiB": 537,
+      "1 MiB": 571
+     },
+     {
+      "name": "native",
+      "32 B": 1296,
+      "1 KiB": 3726,
+      "1 MiB": 6263
+     },
+     {
+      "name": "Buffer",
+      "32 B": 226,
+      "1 KiB": 1227,
+      "1 MiB": 1298
+     }
+    ]
+   }
+  }
+ ]
+}
