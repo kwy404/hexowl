@@ -1,19 +1,19 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
-    <img src="assets/banner-light.svg" alt="hexowl: バイトを base64 と hex へ、仕様のとおりに。" width="880">
+    <source media="(prefers-color-scheme: dark)" srcset="../assets/banner-dark.svg">
+    <img src="../assets/banner-light.svg" alt="hexowl: バイトを base64 と hex へ、仕様のとおりに。" width="880">
   </picture>
 </p>
 
 <p align="center">
-  <a href="README.md">English</a> &middot; <a href="README.pt.md">Português</a> &middot; <a href="README.es.md">Español</a> &middot; <b>日本語</b>
+  <a href="../README.md">English</a> &middot; <a href="README.pt.md">Português</a> &middot; <a href="README.es.md">Español</a> &middot; <b>日本語</b>
 </p>
 
 <p align="center">
   <a href="https://www.npmjs.com/package/hexowl"><img src="https://img.shields.io/npm/v/hexowl?color=0d9488&label=npm" alt="npm のバージョン"></a>
   <a href="https://bundlephobia.com/package/hexowl"><img src="https://img.shields.io/bundlephobia/minzip/hexowl?color=0d9488&label=size" alt="バンドルサイズ"></a>
   <a href="https://github.com/kwy404/hexowl/actions/workflows/ci.yml"><img src="https://github.com/kwy404/hexowl/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-0d9488" alt="MIT ライセンス"></a>
+  <a href="../LICENSE"><img src="https://img.shields.io/badge/license-MIT-0d9488" alt="MIT ライセンス"></a>
 </p>
 
 **hexowl** は、ES2026 で追加された `Uint8Array` の base64 / hex メソッド (`toBase64`、`fromBase64`、`setFromBase64`、`toHex`、`fromHex`、`setFromHex`) を、ECMAScript 仕様が定めるとおりの挙動であらゆる実行環境に提供します。出力も、`TypeError` と `SyntaxError` になる条件も、空白とパディングの規則も、部分的な書き込みも同じです。実行環境にネイティブのメソッドがあれば hexowl はそれを呼び出し、なければ高速な純粋 JavaScript の実装が動きます (Node.js では、結果が同一だと証明できる場合に限り、大きな入力を `Buffer` で処理します)。gzip 後で約 4 KiB、依存ゼロ、ESM と CommonJS に対応し、型定義も完備しています。
@@ -135,7 +135,7 @@ hexowl が実装しているのは ECMA-262 の次の部分です (もとは TC3
 
 ## ベンチマーク
 
-`npm run bench` ([bench/bench.mjs](bench/bench.mjs) を参照)。5 回実行した中央値で、生のバイト数で見た MB/s (大きいほど高速) です。AMD Ryzen 7 7800X3D、Windows 10、2026-12-04 に計測。比較対象のライブラリは一時フォルダにインストールしたもので、このパッケージには含まれていません。
+`npm run bench` ([bench/bench.mjs](../bench/bench.mjs) を参照)。5 回実行した中央値で、生のバイト数で見た MB/s (大きいほど高速) です。AMD Ryzen 7 7800X3D、Windows 10、2026-12-04 に計測。比較対象のライブラリは一時フォルダにインストールしたもので、このパッケージには含まれていません。
 
 **Node.js 24.16.0** (ネイティブのメソッドなし。hexowl は自前のコードを使い、256 バイト以上の入力には Buffer を使います):
 
@@ -252,8 +252,8 @@ npm run size
 npm run site
 ```
 
-[CONTRIBUTING.md](CONTRIBUTING.md) と [SECURITY.md](SECURITY.md) もご覧ください。
+[CONTRIBUTING.md](../CONTRIBUTING.md) と [SECURITY.md](../SECURITY.md) もご覧ください。
 
 ## ライセンス
 
-[MIT](LICENSE)。作者は Alexandre Kohler ([GitHub](https://github.com/kwy404)) です。
+[MIT](../LICENSE)。作者は Alexandre Kohler ([GitHub](https://github.com/kwy404)) です。

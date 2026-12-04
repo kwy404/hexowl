@@ -1,19 +1,19 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
-    <img src="assets/banner-light.svg" alt="hexowl: bytes em base64 e hex, do jeito que a especificação manda." width="880">
+    <source media="(prefers-color-scheme: dark)" srcset="../assets/banner-dark.svg">
+    <img src="../assets/banner-light.svg" alt="hexowl: bytes em base64 e hex, do jeito que a especificação manda." width="880">
   </picture>
 </p>
 
 <p align="center">
-  <a href="README.md">English</a> &middot; <b>Português</b> &middot; <a href="README.es.md">Español</a> &middot; <a href="README.ja.md">日本語</a>
+  <a href="../README.md">English</a> &middot; <b>Português</b> &middot; <a href="README.es.md">Español</a> &middot; <a href="README.ja.md">日本語</a>
 </p>
 
 <p align="center">
   <a href="https://www.npmjs.com/package/hexowl"><img src="https://img.shields.io/npm/v/hexowl?color=0d9488&label=npm" alt="versão no npm"></a>
   <a href="https://bundlephobia.com/package/hexowl"><img src="https://img.shields.io/bundlephobia/minzip/hexowl?color=0d9488&label=size" alt="tamanho do pacote"></a>
   <a href="https://github.com/kwy404/hexowl/actions/workflows/ci.yml"><img src="https://github.com/kwy404/hexowl/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-0d9488" alt="licença MIT"></a>
+  <a href="../LICENSE"><img src="https://img.shields.io/badge/license-MIT-0d9488" alt="licença MIT"></a>
 </p>
 
 O **hexowl** traz os métodos base64 e hex do `Uint8Array` do ES2026 (`toBase64`, `fromBase64`, `setFromBase64`, `toHex`, `fromHex`, `setFromHex`) para qualquer ambiente, com o comportamento exato que a especificação ECMAScript define: a mesma saída, os mesmos casos de `TypeError` e `SyntaxError`, as mesmas regras de espaço em branco e padding, as mesmas escritas parciais. Quando o ambiente já tem os métodos nativos, o hexowl chama esses métodos. Quando não tem, roda uma implementação rápida em JavaScript puro (e, no Node.js, entradas grandes passam pelo `Buffer` sempre que o resultado é comprovadamente idêntico). Cerca de 4 KiB com gzip, zero dependências, ESM e CommonJS, totalmente tipado.
@@ -135,7 +135,7 @@ O hexowl implementa estas partes do ECMA-262 (originalmente a proposta do TC39 [
 
 ## Benchmarks
 
-`npm run bench` (veja [bench/bench.mjs](bench/bench.mjs)). Mediana de 5 execuções, MB/s de bytes brutos, quanto maior melhor. AMD Ryzen 7 7800X3D, Windows 10, 2026-12-04. Os concorrentes foram instalados numa pasta temporária, nunca neste pacote.
+`npm run bench` (veja [bench/bench.mjs](../bench/bench.mjs)). Mediana de 5 execuções, MB/s de bytes brutos, quanto maior melhor. AMD Ryzen 7 7800X3D, Windows 10, 2026-12-04. Os concorrentes foram instalados numa pasta temporária, nunca neste pacote.
 
 **Node.js 24.16.0** (sem métodos nativos: o hexowl usa o próprio código, e o Buffer para entradas de 256 bytes ou mais):
 
@@ -252,8 +252,8 @@ npm run size
 npm run site
 ```
 
-Veja [CONTRIBUTING.md](CONTRIBUTING.md) e [SECURITY.md](SECURITY.md).
+Veja [CONTRIBUTING.md](../CONTRIBUTING.md) e [SECURITY.md](../SECURITY.md).
 
 ## Licença
 
-[MIT](LICENSE). Feito por Alexandre Kohler ([GitHub](https://github.com/kwy404)).
+[MIT](../LICENSE). Feito por Alexandre Kohler ([GitHub](https://github.com/kwy404)).
