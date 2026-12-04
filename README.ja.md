@@ -13,7 +13,7 @@
   <a href="https://www.npmjs.com/package/hexowl"><img src="https://img.shields.io/npm/v/hexowl?color=0d9488&label=npm" alt="npm のバージョン"></a>
   <a href="https://bundlephobia.com/package/hexowl"><img src="https://img.shields.io/bundlephobia/minzip/hexowl?color=0d9488&label=size" alt="バンドルサイズ"></a>
   <a href="https://github.com/kwy404/hexowl/actions/workflows/ci.yml"><img src="https://github.com/kwy404/hexowl/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/npm/l/hexowl?color=0d9488" alt="MIT ライセンス"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-0d9488" alt="MIT ライセンス"></a>
 </p>
 
 **hexowl** は、ES2026 で追加された `Uint8Array` の base64 / hex メソッド (`toBase64`、`fromBase64`、`setFromBase64`、`toHex`、`fromHex`、`setFromHex`) を、ECMAScript 仕様が定めるとおりの挙動であらゆる実行環境に提供します。出力も、`TypeError` と `SyntaxError` になる条件も、空白とパディングの規則も、部分的な書き込みも同じです。実行環境にネイティブのメソッドがあれば hexowl はそれを呼び出し、なければ高速な純粋 JavaScript の実装が動きます (Node.js では、結果が同一だと証明できる場合に限り、大きな入力を `Buffer` で処理します)。gzip 後で約 4 KiB、依存ゼロ、ESM と CommonJS に対応し、型定義も完備しています。

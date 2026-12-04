@@ -13,7 +13,7 @@
   <a href="https://www.npmjs.com/package/hexowl"><img src="https://img.shields.io/npm/v/hexowl?color=0d9488&label=npm" alt="npm version"></a>
   <a href="https://bundlephobia.com/package/hexowl"><img src="https://img.shields.io/bundlephobia/minzip/hexowl?color=0d9488&label=size" alt="bundle size"></a>
   <a href="https://github.com/kwy404/hexowl/actions/workflows/ci.yml"><img src="https://github.com/kwy404/hexowl/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/npm/l/hexowl?color=0d9488" alt="MIT license"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-0d9488" alt="MIT license"></a>
 </p>
 
 **hexowl** is a spec exact ponyfill and polyfill for the ES2026 `Uint8Array` base64, base64url and hex methods (`toBase64`, `fromBase64`, `setFromBase64`, `toHex`, `fromHex`, `setFromHex`) in every runtime, with the exact behavior the ECMAScript specification defines: the same output, the same `TypeError` and `SyntaxError` cases, the same whitespace and padding rules, the same partial writes. When the runtime already has the native methods, hexowl calls them. When it does not, a fast pure JavaScript implementation runs (and in Node.js, large inputs go through `Buffer` whenever the result is provably identical). About 4 KiB gzipped, zero dependencies, ESM and CommonJS, fully typed.

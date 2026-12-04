@@ -13,7 +13,7 @@
   <a href="https://www.npmjs.com/package/hexowl"><img src="https://img.shields.io/npm/v/hexowl?color=0d9488&label=npm" alt="versión en npm"></a>
   <a href="https://bundlephobia.com/package/hexowl"><img src="https://img.shields.io/bundlephobia/minzip/hexowl?color=0d9488&label=size" alt="tamaño del paquete"></a>
   <a href="https://github.com/kwy404/hexowl/actions/workflows/ci.yml"><img src="https://github.com/kwy404/hexowl/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/npm/l/hexowl?color=0d9488" alt="licencia MIT"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-0d9488" alt="licencia MIT"></a>
 </p>
 
 **hexowl** te da los métodos base64 y hex de `Uint8Array` de ES2026 (`toBase64`, `fromBase64`, `setFromBase64`, `toHex`, `fromHex`, `setFromHex`) en cualquier entorno, con el comportamiento exacto que define la especificación ECMAScript: la misma salida, los mismos casos de `TypeError` y `SyntaxError`, las mismas reglas de espacios en blanco y relleno, las mismas escrituras parciales. Si el entorno ya tiene los métodos nativos, hexowl los llama. Si no, se ejecuta una implementación rápida en JavaScript puro (y en Node.js, las entradas grandes pasan por `Buffer` siempre que el resultado sea demostrablemente idéntico). Unos 4 KiB con gzip, cero dependencias, ESM y CommonJS, totalmente tipado.
