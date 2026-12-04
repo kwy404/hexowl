@@ -1,6 +1,6 @@
 {
   "name": "hexowl",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Base64, base64url and hex for Uint8Array with the exact ES2026 semantics: native when available, a fast spec exact ponyfill everywhere else.",
   "keywords": [
     "base64",
